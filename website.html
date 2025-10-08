@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>$peed Mail - Fast, Reliable Email Services</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --accent-color: #28a745;
+            --dark-bg: #343a40;
+            --light-bg: #f8f9fa;
+            --text-color: #333;
+            --light-text: #fff;
+            --gradient-start: #007bff;
+            --gradient-end: #0056b3;
+            --gradient-hover: #0056b3;
+            --gradient-hover-end: #003a75;
+            --box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--gradient-end);
+        }
+
+        header {
+            background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+            color: var(--light-text);
+            padding: 1rem 0;
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--light-text);
+            animation: bounceIn 1s ease-out;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-links a {
+            color: var(--light-text);
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: var(--light-text);
+            box-shadow: 0 4px 10px rgba(40, 167, 69, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(40, 167, 69, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--light-text);
+            border: 2px solid var(--light-text);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: var(--light-text);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        main {
+            flex: 1;
+        }
+
+        section {
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        #hero {
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+            color: var(--light-text);
+            padding: 6rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 10s infinite ease-in-out;
+        }
+
+        #hero::after {
+            content: '';
+            position: absolute;
+            bottom: -70px;
+            right: -70px;
+            width: 250px;
+            height: 250px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 12s infinite reverse ease-in-out;
+        }
+
+        #hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        #hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.5s forwards;
+        }
+
+        #hero .btn {
+            font-size: 1.1rem;
+            padding: 1rem 2.5rem;
+            opacity: 0;
+            animation: zoomIn 1s ease-out 1s forwards;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--dark-bg);
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -10px;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        #services .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background-color: var(--light-text);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-size: 1.7rem;
+            margin-bottom: 1rem;
+            color: var(--dark-bg);
+        }
+
+        .service-card p {
+            font-size: 1rem;
+            color: var(--secondary-color);
+        }
+
+        #marketing {
+            background-color: var(--light-bg);
+            padding: 4rem 0;
+        }
+
+        .marketing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .marketing-item {
+            background: linear-gradient(135deg, var(--light-text), #f0f4f8);
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-right: 5px solid var(--accent-color);
+        }
+
+        .marketing-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .marketing-item h3 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .marketing-item p {
+            font-size: 1.05rem;
+            color: var(--text-color);
+        }
+
+        #testimonials {
+            background: linear_gradient(135deg, #e0f2f7, #c1e4f4);
+            padding: 4rem 0;
+        }
+
+        .testimonial-carousel {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            gap: 2rem;
+            padding-bottom: 1rem;
+            margin-top: 3rem;
+            justify-content: flex-start; /* Align items to the start */
+            align-items: stretch; /* Ensure cards stretch to fill height */
+        }
+        
+        .testimonial-card {
+            flex: 0 0 90%; /* Take up 90% of the viewport width */
+            scroll-snap-align: start;
+            background-color: var(--light-text);
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            text-align: left;
+            min-width: 300px; /* Minimum width for desktop */
+            max-width: 400px; /* Max width for desktop */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .testimonial-card .quote-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            opacity: 0.2;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: var(--text-color);
+            flex-grow: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .testimonial-author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 1rem;
+            border: 2px solid var(--primary-color);
+        }
+
+        .testimonial-author .name {
+            font-weight: 600;
+            color: var(--dark-bg);
+        }
+
+        .testimonial-author .title {
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+        }
+
+        footer {
+            background-color: var(--dark-bg);
+            color: var(--light-text);
+            padding: 3rem 0;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            text-align: left;
+            gap: 2rem;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.7rem;
+        }
+
+        .footer-section ul li a {
+            color: var(--light-text);
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        .footer-bottom {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 1001; /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgba(0,0,0,0.6); /* Black w/ opacity */
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-content {
+            background-color: var(--light-bg);
+            margin: auto;
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            animation: slideIn 0.4s ease-out;
+        }
+
+        .close-button {
+            color: var(--secondary-color);
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-button:hover,
+        .close-button:focus {
+            color: var(--dark-bg);
+            text-decoration: none;
+        }
+
+        .modal h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .modal form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .modal input[type="text"],
+        .modal input[type="email"],
+        .modal input[type="password"] {
+            padding: 0.8rem 1rem;
+            border: 1px solid #ccc;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .modal input[type="text"]:focus,
+        .modal input[type="email"]:focus,
+        .modal input[type="password"]:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+            outline: none;
+        }
+
+        .modal .btn-primary {
+            width: 100%;
+            margin-top: 1rem;
+            padding: 1rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); opacity: 1; }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            50% { transform: translate(20px, 20px); }
+            100% { transform: translate(0, 0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .nav-links {
+                gap: 1rem;
+            }
+            .service-card, .marketing-item {
+                padding: 1.5rem;
+            }
+            #hero h1 {
+                font-size: 3rem;
+            }
+            #hero p {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background: linear-gradient(to bottom, var(--gradient-start), var(--gradient-end));
+                position: absolute;
+                top: 70px; /* Adjust based on header height */
+                left: 0;
+                padding: 1rem 0;
+                box-shadow: var(--box-shadow);
+                gap: 0.5rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 0.8rem 1.5rem;
+                text-align: center;
+                border-radius: 0;
+            }
+
+            .auth-buttons {
+                margin-top: 1rem;
+                flex-direction: column;
+                width: 100%;
+                gap: 0.5rem;
+            }
+
+            .auth-buttons .btn {
+                width: 100%;
+            }
+            
+            nav {
+                flex-wrap: nowrap;
+            }
+
+            #hero {
+                padding: 4rem 0;
+            }
+            #hero h1 {
+                font-size: 2.5rem;
+            }
+            #hero p {
+                font-size: 1rem;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+            .service-grid, .marketing-grid {
+                grid-template-columns: 1fr;
+            }
+            .testimonial-carousel {
+                padding: 0 1rem; /* Add padding to sides for better mobile scrolling */
+                justify-content: flex-start;
+            }
+            .testimonial-card {
+                flex: 0 0 95%; /* Make cards take up more width on smaller screens */
+                margin-right: 1rem; /* Add margin between cards */
+            }
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .footer-section {
+                min-width: unset;
+                width: 100%;
+            }
+            .footer-section ul {
+                padding-left: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.8rem;
+            }
+            #hero h1 {
+                font-size: 2rem;
+            }
+            #hero .btn {
+                padding: 0.8rem 2rem;
+                font-size: 1rem;
+            }
+            h2 {
+                font-size: 1.8rem;
+            }
+            .service-card h3, .marketing-item h3 {
+                font-size: 1.5rem;
+            }
+            .service-card p, .marketing-item p, .testimonial-card p {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">$peed Mail</div>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#marketing">Marketing Ideas</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li class="auth-buttons">
+                        <button class="btn btn-secondary" onclick="openModal('signInModal')">Sign In</button>
+                        <button class="btn btn-primary" onclick="openModal('signUpModal')">Sign Up</button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="container">
+                <h1>Experience Lightning-Fast Email with $peed Mail</h1>
+                <p>Secure, reliable, and incredibly fast email solutions for individuals and businesses. Say goodbye to delays and hello to efficiency.</p>
+                <a href="#services" class="btn btn-primary">Discover Our Services</a>
+            </div>
+        </section>
+
+        <section id="services">
+            <div class="container">
+                <h2>Our Premium Services</h2>
+                <div class="service-grid">
+                    <div class="service-card reveal">
+                        <i class="fas fa-rocket"></i>
+                        <h3>Blazing Fast Delivery</h3>
+                        <p>Our infrastructure is optimized for speed, ensuring your emails reach their destination in milliseconds.</p>
+                    </div>
+                    <div class="service-card reveal">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Ironclad Security</h3>
+                        <p>Advanced encryption, spam filters, and multi-factor authentication keep your communications safe and private.</p>
+                    </div>
+                    <div class="service-card reveal">
+                        <i class="fas fa-cloud"></i>
+                        <h3>Generous Storage</h3>
+                        <p>Never worry about running out of space with our expandable cloud storage solutions for all your emails and attachments.</p>
+                    </div>
+                    <div class="service-card reveal">
+                        <i class="fas fa-headset"></i>
+                        <h3>24/7 Priority Support</h3>
+                        <p>Our dedicated support team is available around the clock to assist you with any questions or issues.</p>
+                    </div>
+                    <div class="service-card reveal">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>Seamless Mobile Access</h3>
+                        <p>Access your emails anytime, anywhere, with our intuitive and responsive mobile applications.</p>
+                    </div>
+                    <div class="service-card reveal">
+                        <i class="fas fa-envelope-open-text"></i>
+                        <h3>Customizable Email Addresses</h3>
+                        <p>Personalize your professional identity with custom domain email addresses (e.g., yourname@yourcompany.com).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="marketing">
+            <div class="container">
+                <h2>Boost Your Business with $peed Mail Marketing</h2>
+                <p>Leverage our powerful email platform to connect with your audience and drive engagement.</p>
+                <div class="marketing-grid">
+                    <div class="marketing-item reveal">
+                        <h3>Targeted Campaigns</h3>
+                        <p>Segment your audience and send highly personalized emails that resonate, leading to higher open rates and conversions.</p>
+                    </div>
+                    <div class="marketing-item reveal">
+                        <h3>Automated Workflows</h3>
+                        <p>Set up automated email sequences for onboarding, promotions, and follow-ups, saving you time and effort.</p>
+                    </div>
+                    <div class="marketing-item reveal">
+                        <h3>Performance Analytics</h3>
+                        <p>Gain insights into your email campaigns with detailed analytics on open rates, click-throughs, and engagement.</p>
+                    </div>
+                    <div class="marketing-item reveal">
+                        <h3>A/B Testing Capabilities</h3>
+                        <p>Optimize your subject lines, content, and calls-to-action with easy-to-use A/B testing features.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials">
+            <div class="container">
+                <h2>What Our Customers Say</h2>
+                <div class="testimonial-carousel">
+                    <div class="testimonial-card reveal">
+                        <i class="fas fa-quote-right quote-icon"></i>
+                        <p>"Switching to $peed Mail was a game-changer! My business communication is now faster and more reliable than ever before. The support is top-notch too!"</p>
+                        <div class="testimonial-author">
+                            <img src="https://via.placeholder.com/50/007bff/ffffff?text=JD" alt="John Doe">
+                            <div>
+                                <div class="name">John Doe</div>
+                                <div class="title">CEO, Tech Solutions Inc.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card reveal">
+                        <i class="fas fa-quote-right quote-icon"></i>
+                        <p>"The security features are incredible. I feel completely confident that my sensitive information is protected. A truly professional email service."</p>
+                        <div class="testimonial-author">
+                            <img src="https://via.placeholder.com/50/28a745/ffffff?text=AS" alt="Jane Smith">
+                            <div>
+                                <div class="name">Alice Smith</div>
+                                <div class="title">Marketing Director, Global Brands</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card reveal">
+                        <i class="fas fa-quote-right quote-icon"></i>
+                        <p>"Finally, an email service that keeps up with my pace! $peed Mail has drastically improved my productivity. Highly recommended for busy professionals."</p>
+                        <div class="testimonial-author">
+                            <img src="https://via.placeholder.com/50/6c757d/ffffff?text=MJ" alt="Michael Johnson">
+                            <div>
+                                <div class="name">Michael Johnson</div>
+                                <div class="title">Freelance Consultant</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card reveal">
+                        <i class="fas fa-quote-right quote-icon"></i>
+                        <p>"Their customer service is outstanding. Any question I've had has been answered promptly and effectively. It's a pleasure to be a $peed Mail user."</p>
+                        <div class="testimonial-author">
+                            <img src="https://via.placeholder.com/50/ffc107/ffffff?text=EM" alt="Emily White">
+                            <div>
+                                <div class="name">Emily White</div>
+                                <div class="title">Small Business Owner</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" style="background-color: var(--light-bg); padding: 4rem 0;">
+            <div class="container">
+                <h2>Get in Touch</h2>
+                <p>Have questions or need assistance? Our team is here to help!</p>
+                <form action="#" method="POST" style="max-width: 600px; margin: 2rem auto; text-align: left; padding: 2rem; background-color: var(--light-text); border-radius: var(--border-radius); box-shadow: var(--box-shadow);">
+                    <div style="margin-bottom: 1rem;">
+                        <label for="name" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Name:</label>
+                        <input type="text" id="name" name="name" required style="width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: var(--border-radius);">
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label for="email" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Email:</label>
+                        <input type="email" id="email" name="email" required style="width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: var(--border-radius);">
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label for="message" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Message:</label>
+                        <textarea id="message" name="message" rows="5" required style="width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: var(--border-radius); resize: vertical;"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: auto; padding: 0.8rem 2rem;">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>$peed Mail</h4>
+                    <p>Your ultimate solution for fast, secure, and reliable email communication.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#services">Our Services</a></li>
+                        <li><a href="#marketing">Marketing</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#" onclick="openModal('privacyPolicyModal')">Privacy Policy</a></li>
+                        <li><a href="#" onclick="openModal('disclaimerModal')">Disclaimer</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect With Us</h4>
+                    <ul style="display: flex; gap: 1rem; justify-content: flex-start;">
+                        <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+                        <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 $peed Mail. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sign In Modal -->
+    <div id="signInModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal('signInModal')">&times;</span>
+            <h3>Sign In to Your Account</h3>
+            <form>
+                <input type="email" placeholder="Email Address" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit" class="btn btn-primary">Sign In</button>
+            </form>
+            <p style="margin-top: 1rem; text-align: center; font-size: 0.9rem;">Don't have an account? <a href="#" onclick="closeModal('signInModal'); openModal('signUpModal');">Sign Up</a></p>
+        </div>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div id="signUpModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal('signUpModal')">&times;</span>
+            <h3>Create a $peed Mail Account</h3>
+            <form>
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email Address" required>
+                <input type="password" placeholder="Password" required>
+                <input type="password" placeholder="Confirm Password" required>
+                <button type="submit" class="btn btn-primary">Sign Up</button>
+            </form>
+            <p style="margin-top: 1rem; text-align: center; font-size: 0.9rem;">Already have an account? <a href="#" onclick="closeModal('signUpModal'); openModal('signInModal');">Sign In</a></p>
+        </div>
+    </div>
+
+    <!-- Privacy Policy Modal -->
+    <div id="privacyPolicyModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal('privacyPolicyModal')">&times;</span>
+            <h3>Privacy Policy</h3>
+            <p><strong>Effective Date: October 26, 2023</strong></p>
+            <p>At $peed Mail, we are committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our services.</p>
+            <h4>Information We Collect</h4>
+            <ul>
+                <li><strong>Personal Data:</strong> We collect personally identifiable information, such as your name, email address, postal address, and telephone number, that you voluntarily provide to us when you register for an account, subscribe to our newsletter, respond to a survey, or fill out a form.</li>
+                <li><strong>Usage Data:</strong> We automatically collect information about how you access and use the Service ("Usage Data"). This Usage Data may include information such as your computer's Internet Protocol address (e.g., IP address), browser type, browser version, the pages of our Service that you visit, the time and date of your visit, the time spent on those pages, unique device identifiers, and other diagnostic data.</li>
+            </ul>
+            <h4>How We Use Your Information</h4>
+            <p>We use the information we collect to:</p>
+            <ul>
+                <li>Provide and maintain our Service.</li>
+                <li>Notify you about changes to our Service.</li>
+                <li>Allow you to participate in interactive features of our Service when you choose to do so.</li>
+                <li>Provide customer support.</li>
+                <li>Gather analysis or valuable information so that we can improve our Service.</li>
+                <li>Monitor the usage of our Service.</li>
+                <li>Detect, prevent, and address technical issues.</li>
+            </ul>
+            <h4>Disclosure of Your Information</h4>
+            <p>We may share information we have collected about you in certain situations. Your information may be disclosed as follows:</p>
+            <ul>
+                <li><strong>By Law or to Protect Rights:</strong> If we believe the release of information about you is necessary to respond to legal process, to investigate or remedy potential violations of our policies, or to protect the rights, property, and safety of others, we may share your information as permitted or required by any applicable law, rule, or regulation.</li>
+                <li><strong>Third-Party Service Providers:</strong> We may share your information with third parties that perform services for us or on our behalf, including data analysis, email delivery, hosting services, customer service, and marketing assistance.</li>
+            </ul>
+            <h4>Security of Your Information</h4>
+            <p>We use administrative, technical, and physical security measures to help protect your personal information. While we have taken reasonable steps to secure the personal information you provide to us, please be aware that despite our efforts, no security measures are perfect or impenetrable, and no method of data transmission can be guaranteed against any interception or other type of misuse.</p>
+            <p>For more details, please contact us.</p>
+        </div>
+    </div>
+
+    <!-- Disclaimer Modal -->
+    <div id="disclaimerModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal('disclaimerModal')">&times;</span>
+            <h3>Disclaimer</h3>
+            <p>The information provided by $peed Mail ("we," "us," or "our") on $peedMail.com (the "Site") and our mobile application is for general informational purposes only. All information on the Site and our mobile application is provided in good faith, however, we make no representation or warranty of any kind, express or implied, regarding the accuracy, adequacy, validity, reliability, availability, or completeness of any information on the Site or our mobile application.</p>
+            <p>Under no circumstance shall we have any liability to you for any loss or damage of any kind incurred as a result of the use of the site or our mobile application or reliance on any information provided on the site and our mobile application. Your use of the site and our mobile application and your reliance on any information on the site and our mobile application is solely at your own risk.</p>
+            <h4>External Links Disclaimer</h4>
+            <p>The Site and our mobile application may contain (or you may be sent through the Site or our mobile application) links to other websites or content belonging to or originating from third parties or links to websites and features in banners or other advertising. Such external links are not investigated, monitored, or checked for accuracy, adequacy, validity, reliability, availability, or completeness by us.</p>
+            <p>We do not warrant, endorse, guarantee, or assume responsibility for the accuracy or reliability of any information offered by third-party websites linked through the site or any website or feature linked in any banner or other advertising. We will not be a party to or in any way be responsible for monitoring any transaction between you and third-party providers of products or services.</p>
+            <h4>Professional Disclaimer</h4>
+            <p>The Site cannot and does not contain legal, financial, or medical advice. The information is provided for general informational and educational purposes only and is not a substitute for professional advice. Accordingly, before taking any actions based upon such information, we encourage you to consult with the appropriate professionals. We do not provide any kind of legal, financial, or medical advice.</p>
+            <p>THE USE OR RELIANCE OF ANY INFORMATION CONTAINED ON THIS SITE OR OUR MOBILE APPLICATION IS SOLELY AT YOUR OWN RISK.</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                hamburger.classList.toggle('active');
+            });
+
+            // Close mobile nav when a link is clicked
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navLinks.classList.contains('active')) {
+                        navLinks.classList.remove('active');
+                        hamburger.classList.remove('active');
+                    }
+                });
+            });
+
+            // Intersection Observer for scroll animations
+            const revealElements = document.querySelectorAll('.reveal');
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0) scale(1)';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1, // Trigger when 10% of the element is visible
+                rootMargin: '0px 0px -50px 0px' // Offset to trigger slightly earlier
+            });
+
+            revealElements.forEach(el => {
+                el.style.opacity = 0;
+                el.style.transform = 'translateY(20px) scale(0.98)';
+                el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+                observer.observe(el);
+            });
+        });
+
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+            document.body.style.overflow = 'hidden'; // Prevent scrolling background
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto'; // Restore scrolling background
+        }
+
+        // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+</body>
+</html>
